@@ -122,7 +122,7 @@ constructors, bridging until dry4rust left them out: `App::new`,
 and `ItemVisitor::new` the other. On 0.5.0 both matched nothing, and
 `cargo dry4rust cleanup` removed them as stale.
 
-All thirty-nine of stern4rust's rules (cargo-stern4rust 0.24.0) apply to every
+All forty of stern4rust's rules (cargo-stern4rust 0.27.0) apply to every
 workspace member, with nothing skipped, nothing selected and nothing
 unconfigured: `stern4rust.toml` holds no `skip`, no `rules` and no per-package
 section. `docs/header.txt` holds the three-line header every `.rs` file carries
