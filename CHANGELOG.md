@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-07
+
+The path keys enter through a constructor, as stern4rust 0.27.0's
+`constructor-injection` asks: `crap4rust-core` gains `TestModuleCollector`,
+and nothing it had changes. What the tool reports does not move.
+
 ### Changed
 
 - The resolution of `#[cfg(test)] mod name;` declarations moves out of
