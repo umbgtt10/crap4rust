@@ -3,19 +3,17 @@
 // SPDX-License-Identifier: MIT
 
 use alloc::collections::BTreeSet;
-use alloc::format;
-use alloc::string::{String, ToString};
+use alloc::string::String;
 
-use syn::{File, Item, ItemMod};
+use syn::File;
 
-use crate::analysis::impl_collector::ImplCollector;
 use crate::analysis::source_path::SourcePath;
+use crate::analysis::test_module_collector::TestModuleCollector;
 use crate::traits::path_keys::PathKeys;
 
 // The files a `#[cfg(test)] mod name;` declaration brings in, which are test
-// code however they are named. A module file is the one rustc would load --
-// `name.rs` beside the declaring file, else `name/mod.rs` -- if the source
-// tree lists it; files are compared by their path keys.
+// code however they are named; `TestModuleCollector` finds them, and files
+// are compared by their path keys.
 pub struct TestModuleRegistry<'a> {
     path_keys: &'a dyn PathKeys,
     excluded_files: BTreeSet<String>,
@@ -28,20 +26,11 @@ impl<'a> TestModuleRegistry<'a> {
         listed_files: &[SourcePath],
         path_keys: &'a dyn PathKeys,
     ) -> Self {
-        let listed_keys = listed_files
+        let collector = TestModuleCollector::new(listed_files, path_keys);
+        let excluded_files = files
             .iter()
-            .map(|file| path_keys.key_of(file))
-            .collect::<BTreeSet<_>>();
-        let mut excluded_files = BTreeSet::new();
-        for (file_path, syntax) in files {
-            let base_dir = Self::own_base_dir(file_path);
-            excluded_files.extend(Self::collect_excluded_mods(
-                &syntax.items,
-                &base_dir,
-                &listed_keys,
-                path_keys,
-            ));
-        }
+            .flat_map(|(file_path, syntax)| collector.collect(file_path, syntax))
+            .collect();
         Self {
             path_keys,
             excluded_files,
@@ -52,82 +41,5 @@ impl<'a> TestModuleRegistry<'a> {
     pub fn is_excluded(&self, file_path: &SourcePath) -> bool {
         self.excluded_files
             .contains(&self.path_keys.key_of(file_path))
-    }
-
-    fn collect_excluded_mods(
-        items: &[Item],
-        base_dir: &SourcePath,
-        listed_keys: &BTreeSet<String>,
-        path_keys: &dyn PathKeys,
-    ) -> BTreeSet<String> {
-        let mut excluded_files = BTreeSet::new();
-        for item in items {
-            let Item::Mod(item_mod) = item else {
-                continue;
-            };
-            match &item_mod.content {
-                Some((_, nested_items)) => {
-                    let nested_dir = base_dir.join(&item_mod.ident.to_string());
-                    excluded_files.extend(Self::collect_excluded_mods(
-                        nested_items,
-                        &nested_dir,
-                        listed_keys,
-                        path_keys,
-                    ));
-                }
-                None => excluded_files.extend(Self::register_if_test_gated(
-                    item_mod,
-                    base_dir,
-                    listed_keys,
-                    path_keys,
-                )),
-            }
-        }
-        excluded_files
-    }
-
-    fn own_base_dir(file_path: &SourcePath) -> SourcePath {
-        let parent = file_path
-            .parent()
-            .unwrap_or_else(|| SourcePath::new(String::new()));
-        let stem = file_path.file_stem().unwrap_or_default();
-        if matches!(stem, "lib" | "main" | "mod") {
-            parent
-        } else {
-            parent.join(stem)
-        }
-    }
-
-    fn register_if_test_gated(
-        item_mod: &ItemMod,
-        base_dir: &SourcePath,
-        listed_keys: &BTreeSet<String>,
-        path_keys: &dyn PathKeys,
-    ) -> Option<String> {
-        if !ImplCollector::is_test_attrs(&item_mod.attrs) {
-            return None;
-        }
-        Self::resolve_file_module(base_dir, item_mod, listed_keys, path_keys)
-    }
-
-    fn resolve_file_module(
-        base_dir: &SourcePath,
-        item_mod: &ItemMod,
-        listed_keys: &BTreeSet<String>,
-        path_keys: &dyn PathKeys,
-    ) -> Option<String> {
-        let name = item_mod.ident.to_string();
-
-        let sibling_file = path_keys.key_of(&base_dir.join(&format!("{name}.rs")));
-        if listed_keys.contains(&sibling_file) {
-            return Some(sibling_file);
-        }
-
-        let directory_file = path_keys.key_of(&base_dir.join(&name).join("mod.rs"));
-        if listed_keys.contains(&directory_file) {
-            return Some(directory_file);
-        }
-
-        None
     }
 }

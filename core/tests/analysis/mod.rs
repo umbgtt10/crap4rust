@@ -11,4 +11,5 @@ pub mod source_function_discovery_tests;
 pub mod source_path_tests;
 pub mod source_read_failure_tests;
 pub mod source_root_collector_tests;
+pub mod test_module_collector_tests;
 pub mod test_module_registry_tests;
