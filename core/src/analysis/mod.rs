@@ -12,4 +12,5 @@ pub mod source_function_discovery;
 pub mod source_path;
 pub mod source_read_failure;
 pub mod source_root_collector;
+pub mod test_module_collector;
 pub mod test_module_registry;

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The resolution of `#[cfg(test)] mod name;` declarations moves out of
+  `TestModuleRegistry` into `TestModuleCollector`, a new public type of
+  `crap4rust-core` built once with the listed files and the `PathKeys`, so
+  no function takes the `PathKeys` on each call -- stern4rust 0.27.0's
+  `constructor-injection`. The library gains the type;
+  `TestModuleRegistry::build` and `is_excluded` are unchanged, and what the
+  tool reports does not move.
+
 ### Removed
 
 - `just sync` and `cargo xtask sync`: stage 1 no longer starts with

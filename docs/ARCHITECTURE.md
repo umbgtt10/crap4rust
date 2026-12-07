@@ -115,7 +115,9 @@ which runs in two phases per source root:
    scored -- read and `syn::parse_file` every file that survives, and return the
    whole `Vec<(SourcePath, syn::File)>` — nothing is scored yet.
 2. **`TestModuleRegistry::build`** runs once over that same in-memory set,
-   resolving every file-based `#[cfg(test)] mod name;` declaration (inline
+   with a `TestModuleCollector` (`test_module_collector.rs`) built once from
+   the listed files and the `PathKeys` resolving every file-based
+   `#[cfg(test)] mod name;` declaration (inline
    `mod { ... }` blocks are recursed into for nested declarations) to the
    file it would compile to -- `name.rs` beside the declaring file, else
    `name/mod.rs`, whichever the tree listed, compared by `PathKeys` key --
@@ -143,7 +145,7 @@ collide. `is_test_attrs` (also in this file) recognizes test code by an
 attribute whose path, or a path one or two levels inside its arguments, ends
 in `test` — so `#[test]`, `#[tokio::test]` and `#[cfg(test)]` are all caught
 (and `#[cfg(not(test))]` too, which `docs/OPEN_POINTS.md` records) — and is
-shared by `ItemVisitor`, `ImplCollector` and `TestModuleRegistry`, so a test
+shared by `ItemVisitor`, `ImplCollector` and `TestModuleCollector`, so a test
 function is excluded identically whether it is a free function, a method, or
 an entire file-based submodule.
 
