@@ -41,6 +41,8 @@ seven installed cargo subcommands, in this order:
 |---|---|
 | Technology-free core | does `core` still touch no technology |
 | `cargo stern4rust` | do the house coding rules hold |
+| `cargo grout4rust` | do the house design rules hold |
+| `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -122,7 +124,8 @@ constructors, bridging until dry4rust left them out: `App::new`,
 and `ItemVisitor::new` the other. On 0.5.0 both matched nothing, and
 `cargo dry4rust cleanup` removed them as stale.
 
-All forty of stern4rust's rules (cargo-stern4rust 0.27.0) apply to every
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+cargo-shuck4rust 0.2.0's -- apply to every
 workspace member, with nothing skipped, nothing selected and nothing
 unconfigured: `stern4rust.toml` holds no `skip`, no `rules` and no per-package
 section. `docs/header.txt` holds the three-line header every `.rs` file carries
@@ -148,6 +151,8 @@ streamed output says which.
 
 `cargo install just`
 `cargo install cargo-stern4rust`
+`cargo install cargo-grout4rust`
+`cargo install cargo-shuck4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`

@@ -82,6 +82,8 @@ Everything the two stages need, none of which ships with cargo:
 | [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) | `cargo install cargo-llvm-cov` | both stages |
 | `llvm-tools` rustup component | `rustup component add llvm-tools` | both stages |
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
+| `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
+| `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
 | `cargo-twin4rust` | `cargo install cargo-twin4rust` | stage 2 |
