@@ -54,7 +54,9 @@ technology-free gate (the analysis crate depends on `proc-macro2` and `syn`
 only, is `no_std`, and its sources and tests reach no file system, process,
 environment or stdout), `cargo stern4rust` (house coding rules, every one of
 them, on every workspace member), `cargo shear` (every declared dependency
-used), `cargo mudball4rust` (every import between files and every dependency
+used), `cargo octopus4rust` (no struct writes two of its injected
+collaborators on one path, or tangles them, beyond a threshold or
+`octopus4rust-baseline.json`), `cargo mudball4rust` (every import between files and every dependency
 between crates follows the folder tree as one DAG, against
 `mudball4rust-baseline.json`), `cargo dry4rust` (no duplication beyond `dry4rust-baseline.json`, one
 run over both published crates' sources), `cargo crap4rust` (complexity
@@ -86,6 +88,7 @@ Everything the two stages need, none of which ships with cargo:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
+| `cargo-octopus4rust` | `cargo install cargo-octopus4rust` | stage 2 |
 | `cargo-mudball4rust` | `cargo install cargo-mudball4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
