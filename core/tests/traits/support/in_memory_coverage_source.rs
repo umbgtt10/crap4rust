@@ -2,13 +2,13 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use crap4rust::coverage_io::coverage_failure::CoverageFailure;
-use crap4rust::coverage_io::export::Export;
-use crap4rust::coverage_io::export_chunk::ExportChunk;
-use crap4rust::coverage_io::export_function::ExportFunction;
-use crap4rust::invocation::package_context::PackageContext;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use crap4rust::traits::coverage_failure::CoverageFailure;
 use crap4rust::traits::coverage_source::CoverageSource;
+use crap4rust::traits::export::Export;
+use crap4rust::traits::export_chunk::ExportChunk;
+use crap4rust::traits::export_function::ExportFunction;
+use crap4rust::traits::package_context::PackageContext;
 
 pub fn export_of(chunks: Vec<Vec<ExportFunction>>) -> Export {
     Export {

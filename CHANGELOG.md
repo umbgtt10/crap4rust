@@ -6,6 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The library's modules follow its folders as one DAG, as cargo-mudball4rust
+  asks: the records each port speaks sit in `traits/` beside it, each of the
+  five seams `App` runs on sits beside its implementation, and `App` sits
+  above them all at the crate's root. Breaking for a dependent of
+  `crap4rust-core`; nothing else changes. Module paths, old -> new:
+  - `analysis::source_path` -> `traits::source_path`
+  - `analysis::source_read_failure` -> `traits::source_read_failure`
+  - `coverage_io::coverage_failure` -> `traits::coverage_failure`
+  - `coverage_io::export` -> `traits::export`
+  - `coverage_io::export_chunk` -> `traits::export_chunk`
+  - `coverage_io::export_function` -> `traits::export_function`
+  - `invocation::package_context` -> `traits::package_context`
+  - `invocation::package_description` -> `traits::package_description`
+  - `invocation::target_description` -> `traits::target_description`
+  - `invocation::workspace_description` -> `traits::workspace_description`
+  - `invocation::workspace_read_failure` -> `traits::workspace_read_failure`
+  - `traits::coverage_provider` -> `coverage_io::coverage_provider`
+  - `traits::function_discovery` -> `analysis::function_discovery`
+  - `traits::package_resolver` -> `invocation::package_resolver`
+  - `traits::reporter` -> `reporting::reporter`
+  - `traits::scorer` -> `reporting::scorer`
+  - `invocation::app` -> `app`
+- `cargo-crap4rust`'s library: `invocation::cargo_config` ->
+  `system::cargo_config`, beside the cargo adapters that read it.
+
 ## [0.12.0] - 2026-12-07
 
 The path keys enter through a constructor, as stern4rust 0.27.0's

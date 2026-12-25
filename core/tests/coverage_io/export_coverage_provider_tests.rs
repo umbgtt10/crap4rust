@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_coverage_source::InMemoryCoverageSource;
-use crate::support::in_memory_coverage_source::export_of;
-use crate::support::in_memory_coverage_source::exported_function;
-use crate::support::verbatim_path_keys::VerbatimPathKeys;
+use crate::traits::support::in_memory_coverage_source::InMemoryCoverageSource;
+use crate::traits::support::in_memory_coverage_source::export_of;
+use crate::traits::support::in_memory_coverage_source::exported_function;
+use crate::traits::support::verbatim_path_keys::VerbatimPathKeys;
+use crap4rust::coverage_io::coverage_provider::CoverageProvider;
 use crap4rust::coverage_io::export_coverage_provider::ExportCoverageProvider;
-use crap4rust::traits::coverage_provider::CoverageProvider;
 
 #[test]
 fn provide_counts_covered_regions() {

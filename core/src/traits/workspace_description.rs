@@ -4,8 +4,8 @@
 
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::invocation::package_description::PackageDescription;
+use crate::traits::package_description::PackageDescription;
+use crate::traits::source_path::SourcePath;
 
 // The workspace's members, as `cargo metadata --no-deps` lists them: it lists
 // nothing else.

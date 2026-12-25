@@ -4,7 +4,7 @@
 
 use alloc::string::String;
 
-use crate::analysis::source_path::SourcePath;
+use crate::traits::source_path::SourcePath;
 
 pub trait PathKeys {
     fn key_of(&self, path: &SourcePath) -> String;

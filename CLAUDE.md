@@ -259,8 +259,9 @@ The workspace has four members:
 workspace's `version`, and `[workspace.lints.rust]` forbids `unsafe_code` in
 every member and target. Core reaches the machine only through the traits in
 `core/src/traits/`: `SourceTree`, `PathKeys`, `WorkspaceReader` and
-`CoverageSource`, beside the five seams `App` runs on. A new technology need is
-a trait there, an in-memory fake in `core/tests/support/` and an adapter in
+`CoverageSource`, beside the records they speak; the five seams `App` runs on
+sit beside their implementations. A new technology need is
+a trait there, an in-memory fake in `core/tests/traits/support/` and an adapter in
 `cli/src/system/`, composed in `EntryPoint::run_from_args`. Paths in the core
 are `SourcePath`s, `/` their only separator, which cli's `PortablePath`
 produces at the edge; what reaches cargo -- manifest path, features, a

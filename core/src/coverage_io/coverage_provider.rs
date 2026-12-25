@@ -4,9 +4,9 @@
 
 use alloc::vec::Vec;
 
-use crate::coverage_io::coverage_failure::CoverageFailure;
 use crate::coverage_io::coverage_record::CoverageRecord;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::coverage_failure::CoverageFailure;
+use crate::traits::package_context::PackageContext;
 
 pub trait CoverageProvider {
     fn provide(&self, packages: &[PackageContext]) -> Result<Vec<CoverageRecord>, CoverageFailure>;

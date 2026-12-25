@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 pub mod canonical_path_keys;
+pub mod cargo_config;
 pub mod cargo_workspace_reader;
 pub mod json_reporter;
 pub mod llvm_cov_builder;

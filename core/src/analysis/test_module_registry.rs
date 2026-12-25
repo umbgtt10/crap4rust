@@ -7,9 +7,9 @@ use alloc::string::String;
 
 use syn::File;
 
-use crate::analysis::source_path::SourcePath;
 use crate::analysis::test_module_collector::TestModuleCollector;
 use crate::traits::path_keys::PathKeys;
+use crate::traits::source_path::SourcePath;
 
 // The files a `#[cfg(test)] mod name;` declaration brings in, which are test
 // code however they are named; `TestModuleCollector` finds them, and files

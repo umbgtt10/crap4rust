@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 pub mod analysis;
+pub mod app_tests;
 pub mod coverage_io;
 pub mod invocation;
 pub mod reporting;
-pub mod support;
+pub mod traits;

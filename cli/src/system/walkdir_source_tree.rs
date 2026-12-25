@@ -6,8 +6,8 @@ use std::fs;
 use std::io::{Error, ErrorKind};
 use std::path::Path;
 
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::analysis::source_read_failure::SourceReadFailure;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::source_read_failure::SourceReadFailure;
 use crap4rust::traits::source_tree::SourceTree;
 use walkdir::{DirEntry, WalkDir};
 

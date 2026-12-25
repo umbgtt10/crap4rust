@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::analysis::source_read_failure::SourceReadFailure;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::source_read_failure::SourceReadFailure;
 use crap4rust::traits::source_tree::SourceTree;
 use std::collections::BTreeMap;
 use std::error::Error;

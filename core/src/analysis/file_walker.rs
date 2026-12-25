@@ -12,10 +12,10 @@ use syn::parse_file;
 use crate::analysis::discovery_failure::DiscoveryFailure;
 use crate::analysis::item_visitor::ItemVisitor;
 use crate::analysis::source_function::SourceFunction;
-use crate::analysis::source_path::SourcePath;
 use crate::analysis::test_module_registry::TestModuleRegistry;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::package_context::PackageContext;
 use crate::traits::path_keys::PathKeys;
+use crate::traits::source_path::SourcePath;
 use crate::traits::source_tree::SourceTree;
 
 type ParsedFile = (SourcePath, File);

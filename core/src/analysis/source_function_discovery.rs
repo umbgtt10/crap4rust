@@ -6,9 +6,9 @@ use alloc::vec::Vec;
 
 use crate::analysis::discovery_failure::DiscoveryFailure;
 use crate::analysis::file_walker::FileWalker;
+use crate::analysis::function_discovery::FunctionDiscovery;
 use crate::analysis::source_function::SourceFunction;
-use crate::invocation::package_context::PackageContext;
-use crate::traits::function_discovery::FunctionDiscovery;
+use crate::traits::package_context::PackageContext;
 use crate::traits::path_keys::PathKeys;
 use crate::traits::source_tree::SourceTree;
 

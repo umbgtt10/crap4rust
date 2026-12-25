@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::coverage_io::coverage_failure::CoverageFailure;
-use crate::coverage_io::export::Export;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::coverage_failure::CoverageFailure;
+use crate::traits::export::Export;
+use crate::traits::package_context::PackageContext;
 
 pub trait CoverageSource {
     fn export(&self, packages: &[PackageContext]) -> Result<Export, CoverageFailure>;

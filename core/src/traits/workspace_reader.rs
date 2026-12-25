@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::invocation::workspace_description::WorkspaceDescription;
-use crate::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crate::traits::workspace_description::WorkspaceDescription;
+use crate::traits::workspace_read_failure::WorkspaceReadFailure;
 
 pub trait WorkspaceReader {
     fn describe(&self) -> Result<WorkspaceDescription, WorkspaceReadFailure>;

@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::coverage_io::export::Export;
+use crap4rust::coverage_io::coverage_provider::CoverageProvider;
 use crap4rust::coverage_io::export_coverage_provider::ExportCoverageProvider;
-use crap4rust::traits::coverage_provider::CoverageProvider;
 use crap4rust::traits::coverage_source::CoverageSource;
-use crap4rust_cli::invocation::cargo_config::CargoConfig;
+use crap4rust::traits::export::Export;
 use crap4rust_cli::system::canonical_path_keys::CanonicalPathKeys;
+use crap4rust_cli::system::cargo_config::CargoConfig;
 use crap4rust_cli::system::llvm_cov_source::LlvmCovSource;
 use std::fs;
 use std::path::{Path, PathBuf};

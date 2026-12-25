@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
+use crap4rust::traits::source_path::SourcePath;
 use crap4rust::traits::source_tree::SourceTree;
 use crap4rust_cli::system::portable_path::PortablePath;
 use crap4rust_cli::system::walkdir_source_tree::WalkdirSourceTree;

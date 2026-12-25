@@ -8,12 +8,12 @@ use std::process::ExitCode;
 use anyhow::Result;
 use clap::Parser;
 use crap4rust::analysis::source_function_discovery::SourceFunctionDiscovery;
+use crap4rust::app::App;
 use crap4rust::coverage_io::export_coverage_provider::ExportCoverageProvider;
-use crap4rust::invocation::app::App;
 use crap4rust::invocation::cargo_package_resolver::CargoPackageResolver;
 use crap4rust::reporting::default_scorer::DefaultScorer;
 use crap4rust::reporting::human_reporter::HumanReporter;
-use crap4rust::traits::reporter::Reporter;
+use crap4rust::reporting::reporter::Reporter;
 
 use crate::invocation::args::Args;
 use crate::invocation::output_format::OutputFormat;

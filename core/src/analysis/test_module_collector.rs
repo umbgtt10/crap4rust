@@ -9,8 +9,8 @@ use alloc::string::{String, ToString};
 use syn::{File, Item, ItemMod};
 
 use crate::analysis::impl_collector::ImplCollector;
-use crate::analysis::source_path::SourcePath;
 use crate::traits::path_keys::PathKeys;
+use crate::traits::source_path::SourcePath;
 
 // The path keys of the listed files a file's `#[cfg(test)] mod name;`
 // declarations bring in. A module file is the one rustc would load --

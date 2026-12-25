@@ -7,9 +7,9 @@ use std::process::{Command, Stdio};
 
 use anyhow::{Context, Result, bail};
 
-use crap4rust::invocation::package_context::PackageContext;
+use crap4rust::traits::package_context::PackageContext;
 
-use crate::invocation::cargo_config::CargoConfig;
+use crate::system::cargo_config::CargoConfig;
 use crate::system::llvm_cov_failure::LlvmCovFailure;
 
 pub struct LlvmCovBuilder {

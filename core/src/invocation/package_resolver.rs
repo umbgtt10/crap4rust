@@ -5,8 +5,8 @@
 use alloc::vec::Vec;
 
 use crate::invocation::config::Config;
-use crate::invocation::package_context::PackageContext;
 use crate::invocation::run_failure::RunFailure;
+use crate::traits::package_context::PackageContext;
 
 pub trait PackageResolver {
     fn resolve(&self, config: &Config) -> Result<Vec<PackageContext>, RunFailure>;

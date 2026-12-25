@@ -11,8 +11,8 @@ use crate::invocation::config::Config;
 use crate::reporting::crap_formula::CrapFormula;
 use crate::reporting::function_report::FunctionReport;
 use crate::reporting::project_metrics::ProjectMetrics;
+use crate::reporting::scorer::Scorer;
 use crate::reporting::verdict::Verdict;
-use crate::traits::scorer::Scorer;
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct DefaultScorer {

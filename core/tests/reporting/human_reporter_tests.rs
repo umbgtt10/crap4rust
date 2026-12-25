@@ -6,8 +6,8 @@ use crap4rust::invocation::config::Config;
 use crap4rust::reporting::function_report::FunctionReport;
 use crap4rust::reporting::human_reporter::HumanReporter;
 use crap4rust::reporting::project_report::ProjectReport;
+use crap4rust::reporting::reporter::Reporter;
 use crap4rust::reporting::verdict::Verdict;
-use crap4rust::traits::reporter::Reporter;
 
 fn test_config() -> Config {
     Config::default()

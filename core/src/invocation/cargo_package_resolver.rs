@@ -5,14 +5,14 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
 use crate::analysis::source_root_collector::SourceRootCollector;
 use crate::invocation::config::Config;
-use crate::invocation::package_context::PackageContext;
-use crate::invocation::package_description::PackageDescription;
+use crate::invocation::package_resolver::PackageResolver;
 use crate::invocation::run_failure::RunFailure;
-use crate::invocation::workspace_description::WorkspaceDescription;
-use crate::traits::package_resolver::PackageResolver;
+use crate::traits::package_context::PackageContext;
+use crate::traits::package_description::PackageDescription;
+use crate::traits::source_path::SourcePath;
+use crate::traits::workspace_description::WorkspaceDescription;
 use crate::traits::workspace_reader::WorkspaceReader;
 
 // Cargo's rules for which packages a run covers, applied to the workspace the

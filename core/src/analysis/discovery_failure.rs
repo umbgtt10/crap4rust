@@ -7,8 +7,8 @@ use core::fmt;
 
 use syn::Error;
 
-use crate::analysis::source_path::SourcePath;
-use crate::analysis::source_read_failure::SourceReadFailure;
+use crate::traits::source_path::SourcePath;
+use crate::traits::source_read_failure::SourceReadFailure;
 
 // Why a package's functions could not be discovered: a source file the tree
 // could not read, or one that is not Rust syn can parse. A read failure says

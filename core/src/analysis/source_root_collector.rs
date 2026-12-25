@@ -6,8 +6,8 @@ use alloc::collections::BTreeSet;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::invocation::target_description::TargetDescription;
+use crate::traits::source_path::SourcePath;
+use crate::traits::target_description::TargetDescription;
 
 pub struct SourceRootCollector<'a> {
     include_test_targets: bool,

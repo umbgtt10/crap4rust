@@ -6,7 +6,7 @@ use alloc::boxed::Box;
 use core::error::Error;
 use core::fmt;
 
-use crate::analysis::source_path::SourcePath;
+use crate::traits::source_path::SourcePath;
 
 // A source file the tree could not list or read, and the platform's reason.
 #[derive(Debug)]

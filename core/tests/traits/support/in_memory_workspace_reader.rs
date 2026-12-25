@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::invocation::package_description::PackageDescription;
-use crap4rust::invocation::target_description::TargetDescription;
-use crap4rust::invocation::workspace_description::WorkspaceDescription;
-use crap4rust::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use crap4rust::traits::package_description::PackageDescription;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::target_description::TargetDescription;
+use crap4rust::traits::workspace_description::WorkspaceDescription;
+use crap4rust::traits::workspace_read_failure::WorkspaceReadFailure;
 use crap4rust::traits::workspace_reader::WorkspaceReader;
 
 // The workspace every core test resolves against, handed over whole rather than
