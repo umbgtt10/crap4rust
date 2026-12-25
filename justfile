@@ -33,7 +33,8 @@ stage1:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace
 
-# The technology-free core, house rules, unused dependencies, duplication,
+# The technology-free core, house rules, unused dependencies, the dependency
+# DAG, duplication,
 # CRAP, mirrored tests, file risk and the dependencies' advisories, licences
 # and sources, run in that order: serge4rust's gates, configured in
 # xtask/src/main.rs.
