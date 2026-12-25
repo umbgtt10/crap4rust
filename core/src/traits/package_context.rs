@@ -5,7 +5,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
+use crate::traits::source_path::SourcePath;
 
 #[derive(Debug, Clone)]
 pub struct PackageContext {

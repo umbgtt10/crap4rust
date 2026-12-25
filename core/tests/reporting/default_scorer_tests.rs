@@ -7,8 +7,8 @@ use crap4rust::coverage_io::coverage_index::CoverageIndex;
 use crap4rust::coverage_io::coverage_record::CoverageRecord;
 use crap4rust::invocation::config::Config;
 use crap4rust::reporting::default_scorer::DefaultScorer;
+use crap4rust::reporting::scorer::Scorer;
 use crap4rust::reporting::verdict::Verdict;
-use crap4rust::traits::scorer::Scorer;
 
 fn coverage(entries: &[(usize, u32, u32)]) -> CoverageIndex {
     let records = entries

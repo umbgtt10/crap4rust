@@ -19,7 +19,7 @@ The workspace's two published crates split the tool along one line:
 `cli` depends on `core`, never the reverse. Core touches no technology: what it
 needs from the machine it asks of a trait in `core/src/traits/`, which `cli`
 implements in `cli/src/system/` and core's own tests fake in memory under
-`core/tests/support/`. See `docs/ADRs/ADR-TechnologyFreeCore.md`.
+`core/tests/traits/support/`. See `docs/ADRs/ADR-TechnologyFreeCore.md`.
 
 ## Pipeline
 
@@ -68,7 +68,13 @@ place that picks concrete types: the adapters -- `CargoWorkspaceReader`,
 constructor. See `docs/ADRs/ADR-DynDispatchAppOverGenerics.md` for why these
 are `Box<dyn Trait>` fields rather than generic parameters.
 
-## The five injected seams (`core/src/traits/`)
+## The five injected seams
+
+Each sits beside the code that implements it and the records it speaks:
+`PackageResolver` in `core/src/invocation/`, `FunctionDiscovery` in
+`core/src/analysis/`, `CoverageProvider` in `core/src/coverage_io/`, `Scorer`
+and `Reporter` in `core/src/reporting/`. `App`, which runs on all five, sits
+above them at the crate's root, `core/src/app.rs`.
 
 | Trait | Implementation | Responsibility |
 |---|---|---|
@@ -78,14 +84,20 @@ are `Box<dyn Trait>` fields rather than generic parameters.
 | `Scorer` | `DefaultScorer` (core, `default_scorer.rs`) | Turn discovered functions plus a `CoverageIndex` into scored, sorted `FunctionReport`s, and fold those into project-level `ProjectMetrics`. |
 | `Reporter` | `HumanReporter` (core, `human_reporter.rs`), `JsonReporter` (cli, `json_reporter.rs`) | Render a `ProjectReport` as the human-readable table or the JSON document, as a string. |
 
-`core/tests/invocation/app_tests.rs` is the seam these five traits exist for:
+`core/tests/app_tests.rs` is the seam these five traits exist for:
 it builds `App` via `App::new()` with fakes standing in for whichever one
 dependency a given test wants to fail or return edge-case data from.
 
 ## The four ports (`core/src/traits/`)
 
 What core needs from the machine, each implemented by `cli` and faked in
-memory by core's tests:
+memory by core's tests, in `core/tests/traits/support/`. The records a port
+speaks sit beside it in `traits/` -- `SourcePath` and `SourceReadFailure`; the
+workspace, package and target descriptions and `WorkspaceReadFailure`; the
+export, its chunks and functions, and `CoverageFailure`; and `PackageContext`,
+which a coverage source is asked for -- so the folders that implement and call
+the seams depend on `traits/`, and it on none of them: the folder tree one DAG,
+as cargo-mudball4rust holds it.
 
 | Port | cli adapter (`cli/src/system/`) | Answers |
 |---|---|---|

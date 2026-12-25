@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::case_folding_path_keys::CaseFoldingPathKeys;
-use crate::support::verbatim_path_keys::VerbatimPathKeys;
-use crap4rust::analysis::source_path::SourcePath;
+use crate::traits::support::case_folding_path_keys::CaseFoldingPathKeys;
+use crate::traits::support::verbatim_path_keys::VerbatimPathKeys;
 use crap4rust::analysis::test_module_collector::TestModuleCollector;
+use crap4rust::traits::source_path::SourcePath;
 use std::collections::BTreeSet;
 use syn::File;
 use syn::parse_file;

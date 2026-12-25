@@ -4,14 +4,14 @@
 
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::coverage_io::coverage_failure::CoverageFailure;
+use crate::coverage_io::coverage_provider::CoverageProvider;
 use crate::coverage_io::coverage_record::CoverageRecord;
-use crate::coverage_io::export::Export;
-use crate::invocation::package_context::PackageContext;
-use crate::traits::coverage_provider::CoverageProvider;
+use crate::traits::coverage_failure::CoverageFailure;
 use crate::traits::coverage_source::CoverageSource;
+use crate::traits::export::Export;
+use crate::traits::package_context::PackageContext;
 use crate::traits::path_keys::PathKeys;
+use crate::traits::source_path::SourcePath;
 
 // A record per exported function: its file's key, the line its first region
 // starts on, and how many of its regions ran at least once.

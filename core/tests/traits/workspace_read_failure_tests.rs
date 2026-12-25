@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
-use crap4rust::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crate::traits::support::in_memory_source_tree::NotHeld;
+use crap4rust::traits::workspace_read_failure::WorkspaceReadFailure;
 use std::error::Error;
 
 #[test]

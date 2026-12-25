@@ -5,18 +5,18 @@
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 
+use crate::analysis::function_discovery::FunctionDiscovery;
 use crate::analysis::source_function::SourceFunction;
 use crate::coverage_io::coverage_index::CoverageIndex;
+use crate::coverage_io::coverage_provider::CoverageProvider;
 use crate::invocation::config::Config;
-use crate::invocation::package_context::PackageContext;
+use crate::invocation::package_resolver::PackageResolver;
 use crate::invocation::run_failure::RunFailure;
 use crate::invocation::run_outcome::RunOutcome;
 use crate::reporting::project_report::ProjectReport;
-use crate::traits::coverage_provider::CoverageProvider;
-use crate::traits::function_discovery::FunctionDiscovery;
-use crate::traits::package_resolver::PackageResolver;
-use crate::traits::reporter::Reporter;
-use crate::traits::scorer::Scorer;
+use crate::reporting::reporter::Reporter;
+use crate::reporting::scorer::Scorer;
+use crate::traits::package_context::PackageContext;
 
 pub struct App<'a> {
     resolver: Box<dyn PackageResolver + 'a>,

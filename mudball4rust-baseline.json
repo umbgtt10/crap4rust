@@ -1,0 +1,26 @@
+{
+  "figures": [
+    {
+      "nccd": 4.451235179588417,
+      "scope": "crap4rust-core"
+    },
+    {
+      "nccd": 2.7843568547858615,
+      "scope": "cargo-crap4rust"
+    },
+    {
+      "nccd": 0.8862862518044171,
+      "scope": "validation"
+    },
+    {
+      "nccd": 0.0,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 24.619177057315866,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

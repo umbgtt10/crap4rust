@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 
 use crate::analysis::discovery_failure::DiscoveryFailure;
 use crate::analysis::source_function::SourceFunction;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::package_context::PackageContext;
 
 pub trait FunctionDiscovery {
     fn discover(&self, package: &PackageContext) -> Result<Vec<SourceFunction>, DiscoveryFailure>;

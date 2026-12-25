@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
 use crap4rust::traits::path_keys::PathKeys;
+use crap4rust::traits::source_path::SourcePath;
 
 // Every path is its own key, as on a file system with no links and one
 // spelling per file.

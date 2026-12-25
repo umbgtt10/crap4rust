@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
+use crap4rust::traits::source_path::SourcePath;
 use std::cmp::Ordering;
 
 fn path(text: &str) -> SourcePath {

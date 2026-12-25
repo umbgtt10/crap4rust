@@ -4,7 +4,7 @@
 
 use std::path::{MAIN_SEPARATOR, Path};
 
-use crap4rust::analysis::source_path::SourcePath;
+use crap4rust::traits::source_path::SourcePath;
 
 // Where a platform path becomes the core's: `/` is the core's only separator, so
 // on Windows each `\` turns into one; on Unix `\` is an ordinary byte of a name

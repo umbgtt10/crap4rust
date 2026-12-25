@@ -2,13 +2,13 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_source_tree::NotHeld;
+use crate::traits::support::in_memory_source_tree::NotHeld;
 use crap4rust::analysis::discovery_failure::DiscoveryFailure;
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::analysis::source_read_failure::SourceReadFailure;
-use crap4rust::coverage_io::coverage_failure::CoverageFailure;
 use crap4rust::invocation::run_failure::RunFailure;
-use crap4rust::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crap4rust::traits::coverage_failure::CoverageFailure;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::source_read_failure::SourceReadFailure;
+use crap4rust::traits::workspace_read_failure::WorkspaceReadFailure;
 use std::error::Error;
 
 fn chain(failure: &RunFailure) -> Vec<String> {

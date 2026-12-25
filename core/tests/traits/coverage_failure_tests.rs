@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::coverage_io::coverage_failure::CoverageFailure;
+use crap4rust::traits::coverage_failure::CoverageFailure;
 use std::error::Error;
 use std::fmt;
 

@@ -5,10 +5,10 @@
 use std::path::PathBuf;
 
 use cargo_metadata::{Metadata, MetadataCommand, Package, Target};
-use crap4rust::invocation::package_description::PackageDescription;
-use crap4rust::invocation::target_description::TargetDescription;
-use crap4rust::invocation::workspace_description::WorkspaceDescription;
-use crap4rust::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crap4rust::traits::package_description::PackageDescription;
+use crap4rust::traits::target_description::TargetDescription;
+use crap4rust::traits::workspace_description::WorkspaceDescription;
+use crap4rust::traits::workspace_read_failure::WorkspaceReadFailure;
 use crap4rust::traits::workspace_reader::WorkspaceReader;
 
 use crate::system::portable_path::PortablePath;

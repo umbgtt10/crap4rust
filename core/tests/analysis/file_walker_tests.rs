@@ -2,12 +2,12 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::case_folding_path_keys::CaseFoldingPathKeys;
-use crate::support::in_memory_source_tree::InMemorySourceTree;
-use crate::support::verbatim_path_keys::VerbatimPathKeys;
+use crate::traits::support::case_folding_path_keys::CaseFoldingPathKeys;
+use crate::traits::support::in_memory_source_tree::InMemorySourceTree;
+use crate::traits::support::verbatim_path_keys::VerbatimPathKeys;
 use crap4rust::analysis::file_walker::FileWalker;
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::invocation::package_context::PackageContext;
+use crap4rust::traits::package_context::PackageContext;
+use crap4rust::traits::source_path::SourcePath;
 
 fn package(root: &str) -> PackageContext {
     let root = path(root);

@@ -12,7 +12,7 @@ use syn::{File, Item, ItemFn, ItemMod};
 use crate::analysis::complexity::cognitive_complexity;
 use crate::analysis::impl_collector::ImplCollector;
 use crate::analysis::source_function::SourceFunction;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::package_context::PackageContext;
 
 pub struct ItemVisitor<'a> {
     package: &'a PackageContext,

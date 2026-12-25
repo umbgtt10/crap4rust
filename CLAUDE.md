@@ -35,7 +35,7 @@ Stage 1 is formatting, clippy and tests. It is cargo built-ins plus
 drive the built binary through the path that generates coverage, and a checkout
 without that install fails stage 1 rather than stage 2. Stage 2 is
 `cargo xtask stage2`, which runs serge4rust's technology-free gate and then
-seven installed cargo subcommands, in this order:
+nine installed cargo subcommands, in this order:
 
 | gate | asks |
 |---|---|
@@ -44,6 +44,7 @@ seven installed cargo subcommands, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
 | `cargo twin4rust` | does every source file have a mirrored test file |
@@ -53,7 +54,7 @@ seven installed cargo subcommands, in this order:
 Every gate, the stage that runs them in order and stops at the first failure,
 the command runner, the failures they report, crap4rust's JSON report and the
 commit scoring come from serge4rust, the house's gates as a library: crates.io
-`serge4rust = "0.3.3"`, declared in `[workspace.dependencies]`. `xtask` keeps
+`serge4rust = "0.3.6"`, declared in `[workspace.dependencies]`. `xtask` keeps
 `src/main.rs` alone -- which gates each stage runs, in what order, and this
 repository's constants: the packages, the thresholds, the boundary's rule,
 dry4rust's exclusions, baseline and floor, cargo-deny's three fetches. A gate
@@ -93,7 +94,23 @@ only to switch on a feature, used only by generated code -- goes in
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
 
-`dry4rust` runs **fourth** for the same reason: removing a duplicate moves code
+mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
+it reads, and before dry4rust, for stern4rust's reason: its corrections are
+files moved between folders and dependencies dropped. It reads every member and
+holds each import between a crate's files, and each dependency between the
+workspace's crates -- dev-dependencies included -- to one DAG that follows the
+folder tree: a subfolder never imports its parent folder's own files, and no
+folder's entries depend on each other in a loop. It ranks each crate and the
+workspace by NCCD, each file counted as its functions, and fails on an offence
+or a figure beyond `mudball4rust-baseline.json`. The repository reached zero
+offences when the gate arrived (2026-12-25): the records each port speaks
+moved into `core/src/traits/` beside it, the five seams `App` runs on beside
+their implementations, `App` up to the crate's root, and cli's `CargoConfig`
+into `system/`. The baseline holds no offence, only the figures. Re-record it
+only to record figures lower, with the owner's permission:
+`cargo mudball4rust --write-baseline`.
+
+`dry4rust` runs **after mudball4rust** for the same reason: removing a duplicate moves code
 between files, which changes what the three behind it measure. It makes one run
 from the workspace root over both published crates' sources, so a copy from one
 into the other is seen, with `xtask`, `validation`, `fixture`, `core/tests` and
@@ -153,6 +170,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
@@ -259,8 +277,9 @@ The workspace has four members:
 workspace's `version`, and `[workspace.lints.rust]` forbids `unsafe_code` in
 every member and target. Core reaches the machine only through the traits in
 `core/src/traits/`: `SourceTree`, `PathKeys`, `WorkspaceReader` and
-`CoverageSource`, beside the five seams `App` runs on. A new technology need is
-a trait there, an in-memory fake in `core/tests/support/` and an adapter in
+`CoverageSource`, beside the records they speak; the five seams `App` runs on
+sit beside their implementations. A new technology need is
+a trait there, an in-memory fake in `core/tests/traits/support/` and an adapter in
 `cli/src/system/`, composed in `EntryPoint::run_from_args`. Paths in the core
 are `SourcePath`s, `/` their only separator, which cli's `PortablePath`
 produces at the edge; what reaches cargo -- manifest path, features, a

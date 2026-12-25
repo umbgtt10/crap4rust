@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::verbatim_path_keys::VerbatimPathKeys;
-use crap4rust::analysis::source_path::SourcePath;
+use crate::traits::support::verbatim_path_keys::VerbatimPathKeys;
 use crap4rust::analysis::test_module_registry::TestModuleRegistry;
+use crap4rust::traits::source_path::SourcePath;
 use syn::File;
 use syn::parse_file;
 

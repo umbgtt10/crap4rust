@@ -2,15 +2,15 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
-use crate::support::in_memory_workspace_reader::library_package;
-use crap4rust::analysis::source_path::SourcePath;
+use crate::traits::support::in_memory_workspace_reader::InMemoryWorkspaceReader;
+use crate::traits::support::in_memory_workspace_reader::library_package;
 use crap4rust::invocation::cargo_package_resolver::CargoPackageResolver;
 use crap4rust::invocation::config::Config;
-use crap4rust::invocation::package_description::PackageDescription;
-use crap4rust::invocation::target_description::TargetDescription;
-use crap4rust::invocation::workspace_description::WorkspaceDescription;
-use crap4rust::traits::package_resolver::PackageResolver;
+use crap4rust::invocation::package_resolver::PackageResolver;
+use crap4rust::traits::package_description::PackageDescription;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::target_description::TargetDescription;
+use crap4rust::traits::workspace_description::WorkspaceDescription;
 
 fn names(config: &Config, workspace: WorkspaceDescription) -> Vec<String> {
     let reader = InMemoryWorkspaceReader::new(workspace);

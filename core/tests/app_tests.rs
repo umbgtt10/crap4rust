@@ -3,20 +3,20 @@
 // SPDX-License-Identifier: MIT
 
 use crap4rust::analysis::discovery_failure::DiscoveryFailure;
+use crap4rust::analysis::function_discovery::FunctionDiscovery;
 use crap4rust::analysis::source_function::SourceFunction;
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::coverage_io::coverage_failure::CoverageFailure;
+use crap4rust::app::App;
+use crap4rust::coverage_io::coverage_provider::CoverageProvider;
 use crap4rust::coverage_io::coverage_record::CoverageRecord;
-use crap4rust::invocation::app::App;
 use crap4rust::invocation::config::Config;
-use crap4rust::invocation::package_context::PackageContext;
+use crap4rust::invocation::package_resolver::PackageResolver;
 use crap4rust::invocation::run_failure::RunFailure;
 use crap4rust::reporting::default_scorer::DefaultScorer;
 use crap4rust::reporting::project_report::ProjectReport;
-use crap4rust::traits::coverage_provider::CoverageProvider;
-use crap4rust::traits::function_discovery::FunctionDiscovery;
-use crap4rust::traits::package_resolver::PackageResolver;
-use crap4rust::traits::reporter::Reporter;
+use crap4rust::reporting::reporter::Reporter;
+use crap4rust::traits::coverage_failure::CoverageFailure;
+use crap4rust::traits::package_context::PackageContext;
+use crap4rust::traits::source_path::SourcePath;
 
 struct FailingPackageResolver;
 

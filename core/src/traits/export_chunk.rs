@@ -4,7 +4,7 @@
 
 use alloc::vec::Vec;
 
-use crate::coverage_io::export_function::ExportFunction;
+use crate::traits::export_function::ExportFunction;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ExportChunk {

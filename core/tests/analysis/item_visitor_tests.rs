@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 use crap4rust::analysis::item_visitor::ItemVisitor;
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::invocation::package_context::PackageContext;
+use crap4rust::traits::package_context::PackageContext;
+use crap4rust::traits::source_path::SourcePath;
 use syn::parse_file;
 
 fn test_package() -> PackageContext {

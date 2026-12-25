@@ -8,4 +8,6 @@ pub mod function_report;
 pub mod human_reporter;
 pub mod project_metrics;
 pub mod project_report;
+pub mod reporter;
+pub mod scorer;
 pub mod verdict;

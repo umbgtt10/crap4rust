@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
-use crap4rust::invocation::package_context::PackageContext;
-use crap4rust_cli::invocation::cargo_config::CargoConfig;
+use crap4rust::traits::package_context::PackageContext;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust_cli::system::cargo_config::CargoConfig;
 use crap4rust_cli::system::llvm_cov_builder::LlvmCovBuilder;
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;

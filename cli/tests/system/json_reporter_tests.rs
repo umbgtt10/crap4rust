@@ -5,8 +5,8 @@
 use crap4rust::invocation::config::Config;
 use crap4rust::reporting::function_report::FunctionReport;
 use crap4rust::reporting::project_report::ProjectReport;
+use crap4rust::reporting::reporter::Reporter;
 use crap4rust::reporting::verdict::Verdict;
-use crap4rust::traits::reporter::Reporter;
 use crap4rust_cli::system::json_reporter::JsonReporter;
 use serde_json::Value;
 use serde_json::from_str;

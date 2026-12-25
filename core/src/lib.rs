@@ -8,6 +8,7 @@
 extern crate alloc;
 
 pub mod analysis;
+pub mod app;
 pub mod coverage_io;
 pub mod invocation;
 pub mod reporting;

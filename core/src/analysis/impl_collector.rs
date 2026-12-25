@@ -11,7 +11,7 @@ use syn::{Attribute, ImplItem, ItemImpl, Path as SynPath, Type};
 
 use crate::analysis::complexity::cognitive_complexity;
 use crate::analysis::source_function::SourceFunction;
-use crate::invocation::package_context::PackageContext;
+use crate::traits::package_context::PackageContext;
 
 pub struct ImplCollector<'a> {
     package: &'a PackageContext,

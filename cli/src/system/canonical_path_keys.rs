@@ -4,8 +4,8 @@
 
 use std::path::Path;
 
-use crap4rust::analysis::source_path::SourcePath;
 use crap4rust::traits::path_keys::PathKeys;
+use crap4rust::traits::source_path::SourcePath;
 
 // A path as the file system knows it, so that the file a source walk found and
 // the file a coverage export names compare equal however each was spelled: the

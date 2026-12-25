@@ -7,8 +7,8 @@ use core::error::Error;
 use core::fmt;
 
 use crate::analysis::discovery_failure::DiscoveryFailure;
-use crate::coverage_io::coverage_failure::CoverageFailure;
-use crate::invocation::workspace_read_failure::WorkspaceReadFailure;
+use crate::traits::coverage_failure::CoverageFailure;
+use crate::traits::workspace_read_failure::WorkspaceReadFailure;
 
 // Why a run produced no report, one variant per way it can fail. A failure the
 // run only passes on says itself and keeps its own cause, so the chain a caller

@@ -9,8 +9,8 @@ use std::path::PathBuf;
 use clap::Parser;
 use crap4rust::invocation::config::Config;
 
-use crate::invocation::cargo_config::CargoConfig;
 use crate::invocation::output_format::OutputFormat;
+use crate::system::cargo_config::CargoConfig;
 
 #[derive(Debug, Clone, Parser)]
 #[command(name = "crap4rust")]

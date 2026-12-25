@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crap4rust::analysis::source_path::SourcePath;
 use crap4rust::analysis::source_root_collector::SourceRootCollector;
-use crap4rust::invocation::target_description::TargetDescription;
+use crap4rust::traits::source_path::SourcePath;
+use crap4rust::traits::target_description::TargetDescription;
 
 fn make_target(kinds: &[&str], src_path: &str) -> TargetDescription {
     TargetDescription {

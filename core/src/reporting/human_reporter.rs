@@ -9,8 +9,8 @@ use alloc::vec::Vec;
 use crate::invocation::config::Config;
 use crate::reporting::function_report::FunctionReport;
 use crate::reporting::project_report::ProjectReport;
+use crate::reporting::reporter::Reporter;
 use crate::reporting::verdict::Verdict;
-use crate::traits::reporter::Reporter;
 
 // The report as a person reads it: a table of every function that is not
 // clean, or a line saying there is none, then the summary. Every line ends in

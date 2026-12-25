@@ -5,8 +5,8 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use crate::analysis::source_path::SourcePath;
-use crate::invocation::target_description::TargetDescription;
+use crate::traits::source_path::SourcePath;
+use crate::traits::target_description::TargetDescription;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PackageDescription {
