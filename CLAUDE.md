@@ -35,7 +35,7 @@ Stage 1 is formatting, clippy and tests. It is cargo built-ins plus
 drive the built binary through the path that generates coverage, and a checkout
 without that install fails stage 1 rather than stage 2. Stage 2 is
 `cargo xtask stage2`, which runs serge4rust's technology-free gate and then
-nine installed cargo subcommands, in this order:
+ten installed cargo subcommands, in this order:
 
 | gate | asks |
 |---|---|
@@ -44,6 +44,7 @@ nine installed cargo subcommands, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct holding injected collaborators write two of them on one path in more methods, or tangle them more, than a threshold or its baseline allows |
 | `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -54,7 +55,7 @@ nine installed cargo subcommands, in this order:
 Every gate, the stage that runs them in order and stops at the first failure,
 the command runner, the failures they report, crap4rust's JSON report and the
 commit scoring come from serge4rust, the house's gates as a library: crates.io
-`serge4rust = "0.3.6"`, declared in `[workspace.dependencies]`. `xtask` keeps
+`serge4rust = "0.3.7"`, declared in `[workspace.dependencies]`. `xtask` keeps
 `src/main.rs` alone -- which gates each stage runs, in what order, and this
 repository's constants: the packages, the thresholds, the boundary's rule,
 dry4rust's exclusions, baseline and floor, cargo-deny's three fetches. A gate
@@ -93,6 +94,15 @@ only to switch on a feature, used only by generated code -- goes in
 `[package.metadata.cargo-shear] ignored`, and the gate refuses an entry without
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
+
+octopus4rust runs **after cargo-shear** and before mudball4rust, for
+stern4rust's reason: its corrections move methods off a struct and create
+files, which the folder rule then measures. It reads every member and measures
+each struct holding injected collaborators -- its arms -- by its crossings, the
+methods whose path writes two arms, and its knot, the arms each method writes
+beyond the first, and fails on a figure at a threshold (the tool's defaults) or
+above `octopus4rust-baseline.json`. No struct reached one when the gate arrived
+(2026-12-25), so there is no baseline file.
 
 mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
 it reads, and before dry4rust, for stern4rust's reason: its corrections are
@@ -170,6 +180,7 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-octopus4rust`
 `cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
